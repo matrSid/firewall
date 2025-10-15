@@ -1,0 +1,41 @@
+name: firewall
+description: A personal AI firewall prototype that detects scam calls, messages, and links.
+publish_to: 'none' # not published to pub.dev
+
+version: 1.0.0+1
+
+environment:
+  sdk: '>=3.0.0 <4.0.0'
+
+dependencies:
+  flutter:
+    sdk: flutter
+
+  # Networking and APIs
+  http: ^1.2.0
+
+  # Permissions (microphone, notifications)
+  permission_handler: ^11.1.0
+
+  # Audio recording for voice scam detection
+  record: ^5.0.5
+
+  # JSON parsing helper
+  flutter_json_viewer: ^1.0.1
+
+  # For animated icons & better visuals
+  flutter_animate: ^4.5.0
+
+  # For notification listener platform channel
+  flutter_local_notifications: ^17.1.2
+
+  # Material Icons and theming
+  cupertino_icons: ^1.0.6
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^5.0.0
+
+flutter:
+  uses-material-design: true
