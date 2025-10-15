@@ -7,16 +7,18 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:record/record.dart';
 import 'package:http/http.dart' as http;
+import 'package:flutter_dotenv/flutter_dotenv.dart';
 
 // ---------------- CONFIG ----------------
 const bool DEMO_MODE = true; // set false to call real API
-const String OPENAI_API_KEY = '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';
+final String openAiApiKey = dotenv.env['OPENAI_API_KEY'] ?? '';
 const String GOOGLE_SAFE_BROWSING_API_KEY = '';
 const EventChannel _notifChannel = EventChannel('ai_firewall/notifications');
 // ----------------------------------------
 
-void main() {
+void main() async {
   WidgetsFlutterBinding.ensureInitialized();
+  await dotenv.load();
   runApp(const VoiceScamDetectorApp());
 }
 
@@ -331,7 +333,7 @@ class _HomeScreenState extends State<HomeScreen> {
     final resp = await http.post(uri,
         headers: {
           'Content-Type': 'application/json',
-          'Authorization': 'Bearer $OPENAI_API_KEY'
+          'Authorization': 'Bearer $openAiApiKey'
         },
         body: jsonEncode(body));
 
